@@ -4,7 +4,14 @@ import Link from "next/link";
 export function SiteLogo() {
   return (
     <Link href="/" aria-label="Accueil">
-      <Image src="/next.svg" alt="Mon logo" width={120} height={32} priority />
+      <Image
+        src="/next.svg"
+        alt="Mon logo"
+        width={394}
+        height={80}
+        className="h-8 w-auto invert"
+        priority
+      />
     </Link>
   );
 }

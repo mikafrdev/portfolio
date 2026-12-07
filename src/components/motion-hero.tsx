@@ -3,6 +3,7 @@
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import Image from "next/image";
 
 const TITLE = "Construire des expériences web modernes et performantes";
 
@@ -38,58 +39,71 @@ export default function MotionHero() {
     },
   };
 
+  const hoverProps = reduce
+    ? {}
+    : { whileHover: { scale: 1.04 }, whileTap: { scale: 0.97 } };
+
   return (
-    <section className="flex min-h-svh bg-background sm:px-12">
-      <div className="mx-auto w-full max-w-5xl">
-        <motion.h1
-          aria-label={TITLE}
-          className="max-w-3xl text-5xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-4xl"
-          variants={title}
-          initial="hidden"
-          animate="show"
-        >
-          {words.map((w, i) => (
-            <span
-              key={i}
-              aria-hidden="true"
-              className="mr-[0.25em] mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-bottom"
-            >
-              <motion.span variants={word} className="inline-block">
-                {w}
-              </motion.span>
-            </span>
-          ))}
-        </motion.h1>
+    <section className="flex">
+      <div className="relative mx-auto w-full max-w-5xl px-10">
+        <Image
+          fill
+          priority
+          sizes="100vw"
+          alt=""
+          src="/hp/portfolio_hp-sans-texte_01.png"
+          className="-z-10 object-contain"
+        />
 
-        <motion.div variants={rest} initial="hidden" animate="show">
-          <p className="mt-8 max-w-xl text-lg text-muted-foreground sm:text-xl">
-            Développeur web passionné, je conçois et développe des applications
-            avec React, Next.js et TypeScript, en mettant l'accent sur la
-            qualité et du code et l'expérience utilisateur.
-          </p>
+        <div className="w-[50%]">
+          <motion.h1
+            aria-label={TITLE}
+            className="max-w-3xl text-2xl font-semibold leading-[1.05] tracking-tight text-foreground"
+            variants={title}
+            initial="hidden"
+            animate="show"
+          >
+            {words.map((w, i) => (
+              <span
+                key={i}
+                aria-hidden="true"
+                className="mr-[0.25em] mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-bottom"
+              >
+                <motion.span variants={word} className="inline-block">
+                  {w}
+                </motion.span>
+              </span>
+            ))}
+          </motion.h1>
 
-          <div className="mt-10 flex flex-wrap gap-4">
-            <motion.a
-              href="#projets"
-              whileHover={reduce ? undefined : { scale: 1.04 }}
-              whileTap={reduce ? undefined : { scale: 0.97 }}
-              
-            >
-              <Button variant="outline">
+          <motion.div variants={rest} initial="hidden" animate="show">
+            <p className="mt-8 max-w-xl text-sm">
+              Développeur web passionné, je conçois et développe des
+              applications avec React, Next.js et TypeScript, en mettant
+              l'accent sur la qualité du code et l'expérience utilisateur.
+            </p>
+
+            <div className="mt-10 flex flex-wrap gap-4">
+              <Button
+                size="lg"
+                nativeButton={false}
+                render={<motion.a href="#projets" {...hoverProps} />}
+              >
                 Découvrir mes projets
                 <ArrowRight data-icon="inline-end" />
               </Button>
-            </motion.a>
-            <motion.a
-              href="#contact"
-              whileHover={reduce ? undefined : { scale: 1.04 }}
-              whileTap={reduce ? undefined : { scale: 0.97 }}
-              className="rounded-md border border-border px-6 py-3 font-medium text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
-              En savoir plus
-            </motion.a>
-          </div>
-        </motion.div>
+
+              <Button
+                size="lg"
+                variant="outline"
+                nativeButton={false}
+                render={<motion.a href="#contact" {...hoverProps} />}
+              >
+                En savoir plus
+              </Button>
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );
